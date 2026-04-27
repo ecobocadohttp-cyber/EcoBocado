@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco-Bocado · Cada Pedido Cuenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="logo">
+      <div class="logo-ring">🌿</div>
+      <div>
+        <div class="logo-name">Eco-Bocado</div>
+        <div class="logo-tag">Cada pedido cuenta</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <button class="btn-loc" id="btnLocate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        Mi ubicación
+      </button>
+      <button class="btn-cart" id="btnCart">
+        🛒 Mi carrito
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Buscar comercio..." />
+      </div>
+      <div class="cats" id="catContainer"></div>
+    </div>
+    <div class="res-hdr">
+      <span class="res-label">Comercios</span>
+      <span class="res-count" id="resultsCount">0 encontrados</span>
+    </div>
+    <div class="commerce-list" id="commerceList">
+      <div class="empty-state" id="emptyState">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Sin resultados</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAP -->
+  <div id="map"></div>
+</div>
+
+<!-- NOTIF -->
+<div class="notif" id="notif"><span id="notifIcon">📍</span><span id="notifMsg">Ubicación encontrada</span></div>
+
+<!-- MODAL PEDIDO -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-emo" id="mEmo">🍔</div>
+      <div class="modal-info">
+        <div class="modal-title" id="mTitle">Nombre</div>
+        <div class="modal-cat"  id="mCat">Categoría</div>
+        <div class="modal-addr" id="mAddr">📍 —</div>
+      </div>
+      <button class="modal-x" id="modalClose">✕</button>
+    </div>
+    <div class="modal-div"></div>
+    <div class="modal-menu">
+      <div class="menu-sec-title">🍽️ ¿Qué querés pedir?</div>
+      <div class="menu-items" id="menuItems"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER OVERLAY -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- CARRITO DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-title">🛒 Tu carrito</div>
+      <div class="drawer-sub" id="drawerSub">0 ítems</div>
+    </div>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <div class="cart-empty-text">Tu carrito está vacío.<br>¡Buscá un comercio y pedí algo rico!</div>
+    </div>
+  </div>
+  <div class="drawer-footer" id="drawerFooter" style="display:none">
+    <div id="cartSummary"></div>
+    <div class="promo-wrap">
+      <input class="promo-input" id="promoInput" type="text" placeholder="Código promo (ej: ECOBOCADO)"/>
+      <button class="promo-btn" id="promoBtn">Aplicar</button>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">✅ Confirmar pedido</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">¡Pedido enviado!</div>
+  <div class="success-sub">Tu pedido fue recibido con éxito. Un comercio eco-responsable lo está preparando 🌿</div>
+  <button class="success-back" id="successBack">Volver al mapa</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
